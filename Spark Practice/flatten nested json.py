@@ -2,7 +2,7 @@
 df = spark.read.format('json')\
     .option('inferSchema','true')\
     .option('multiline','true')\
-    .load('dbfs:/FileStore/resturant_json_data.json')
+    .load('/Volumes/my_catalog/default/mnt/resturant_json_data.json')
 
 # COMMAND ----------
 
