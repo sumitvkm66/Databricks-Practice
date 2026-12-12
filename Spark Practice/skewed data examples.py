@@ -3,7 +3,7 @@ spark.conf.set('spark.sql.adaptive.enabled','true')
 
 # COMMAND ----------
 
-ggGspark.conf.get('spark.sql.autoBroadcastJoinThreshold')
+spark.conf.get('spark.sql.autoBroadcastJoinThreshold')
 
 # COMMAND ----------
 

@@ -4,19 +4,10 @@ spark = SparkSession.builder.appName("Test").getOrCreate()
 
 # COMMAND ----------
 
-# MAGIC %fs
-# MAGIC ls
-
-# COMMAND ----------
-
-schema = "nzsic06 string ,   Area string, year int, geo_count int, ec_count int, _corrupt_record string"
-
-# COMMAND ----------
-
 df = spark.read.format("csv")\
+    .option('delimiter',',')\
     .option("header","true")\
-    .schema(schema)\
-    .load("/FileStore/geographic_units.csv")
+    .load("/Volumes/my_catalog/default/mnt/employee1.csv")
 
 # COMMAND ----------
 
@@ -24,17 +15,24 @@ df.printSchema()
 
 # COMMAND ----------
 
+df.show()
+
+# COMMAND ----------
+
 schema = "id int, name string, age int,salary int, address string, nominee string, _corrupt_record string"
+
+# COMMAND ----------
+
+schema = "id int, name string, age int,salary int, address string, nominee string"
 
 # COMMAND ----------
 
 df = spark.read.format("csv")\
     .option("header","true")\
+    .option('delimiter',',')\
     .schema(schema)\
-    .option("mode","PERMISSIVE")\
-    .load("dbfs:/FileStore/employee.csv")
-
-# COMMAND ----------
+    .option("mode","permissive")\
+    .load("/Volumes/my_catalog/default/mnt/employee1.csv")
 
 df.show(truncate=False)
 
@@ -43,28 +41,26 @@ df.show(truncate=False)
 df = spark.read.format("csv")\
     .option("header","true")\
     .schema(schema)\
-    .option("badRecordsPath","dbfs:/FileStore/")\
-    .load("dbfs:/FileStore/employee.csv")
-
-# COMMAND ----------
+    .option("badRecordsPath","/Volumes/my_catalog/default/mnt/employee")\
+    .load("/Volumes/my_catalog/default/mnt/employee1.csv")
 
 df.show()
 
 # COMMAND ----------
 
 # MAGIC %fs
-# MAGIC ls /FileStore
+# MAGIC ls /Volumes/my_catalog/default/mnt/employee
 
 # COMMAND ----------
 
 # MAGIC %fs
-# MAGIC ls /FileStore/20250605T083031/bad_records/part-00000-cece1e19-c2de-4111-a6d6-40497c18c80d
+# MAGIC ls dbfs:/Volumes/my_catalog/default/mnt/employee/20250926T162755/bad_records
 
 # COMMAND ----------
 
 bad_df = spark.read.format("json")\
     .option("header","true")\
-    .load("/FileStore/20250605T083031/bad_records/part-00000-cece1e19-c2de-4111-a6d6-40497c18c80d")
+    .load("dbfs:/Volumes/my_catalog/default/mnt/employee/20250926T162755/bad_records/part-00000-e0245f63-68ed-49c6-b8c4-9d887a55555e")
 
 # COMMAND ----------
 

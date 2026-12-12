@@ -24,12 +24,12 @@ user_content.show(truncate=False)
 
 # COMMAND ----------
 
-user_content.withColumn('converted_text',regexp_replace(initcap(regexp_replace('content_text','-',' - ')),' - ','-'))\
-    .show(truncate=False)
+from pyspark.sql.functions import *
 
 # COMMAND ----------
 
-from pyspark.sql.functions import *
+user_content.withColumn('converted_text',regexp_replace(initcap(regexp_replace('content_text','-',' - ')),' - ','-'))\
+    .show(truncate=False)
 
 # COMMAND ----------
 
